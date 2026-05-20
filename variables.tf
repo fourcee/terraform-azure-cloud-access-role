@@ -223,7 +223,7 @@ variable "jit_approval_user_ids" {
 }
 
 variable "jit_max_activation_duration_seconds" {
-  description = "Maximum JIT activation duration in seconds"
+  description = "Maximum JIT activation duration in seconds. Azure PIM supports 30-minute increments from 30 minutes to 24 hours."
   type        = number
   default     = null
 
@@ -235,5 +235,10 @@ variable "jit_max_activation_duration_seconds" {
   validation {
     condition     = try(var.jit_max_activation_duration_seconds == floor(var.jit_max_activation_duration_seconds), true)
     error_message = "jit_max_activation_duration_seconds must be a whole number of seconds."
+  }
+
+  validation {
+    condition     = try(var.jit_max_activation_duration_seconds == null || contains(range(1800, 86401, 1800), var.jit_max_activation_duration_seconds), true)
+    error_message = "jit_max_activation_duration_seconds must be one of Azure PIM's supported durations: 1800 through 86400 seconds, in 1800-second increments."
   }
 }
