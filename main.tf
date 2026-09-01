@@ -151,7 +151,8 @@ resource "azurerm_role_assignment" "assignment" {
   for_each = var.jit_enabled ? {} : local.role_assignments_map
 
   scope                            = each.value.scope
-  role_definition_id               = local.role_definition_ids[each.value.role_name]
+  role_definition_name             = contains(keys(local.predefined_roles), each.value.role_name) ? each.value.role_name : null
+  role_definition_id               = contains(keys(local.custom_role_names), each.value.role_name) ? local.role_definition_ids[each.value.role_name] : null
   principal_id                     = each.value.principal_id
   principal_type                   = each.value.principal_type
   skip_service_principal_aad_check = true
