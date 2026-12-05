@@ -215,7 +215,7 @@ module "cloud_access_role_jit" {
 | jit_require_justification | Require justification when activating a JIT role assignment | `bool` | no |
 | jit_approval_group_ids | List of Entra group object IDs used as JIT activation approvers | `list(string)` | no |
 | jit_approval_user_ids | List of Entra user object IDs used as JIT activation approvers | `list(string)` | no |
-| jit_max_activation_duration_seconds | Maximum JIT activation duration in seconds (required when jit_enabled = true) | `number` | no |
+| jit_max_activation_duration_seconds | Maximum JIT activation duration in seconds (required when jit_enabled = true). Azure PIM accepts 1800 to 86400 in 1800-second steps. | `number` | no |
 
 ### Predefined Roles Object
 
