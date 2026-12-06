@@ -238,7 +238,8 @@ variable "jit_max_activation_duration_seconds" {
   }
 
   validation {
-    condition     = try(var.jit_max_activation_duration_seconds == null || contains(range(1800, 86401, 1800), var.jit_max_activation_duration_seconds), true)
-    error_message = "jit_max_activation_duration_seconds must be one of Azure PIM's supported durations: 1800 through 86400 seconds, in 1800-second increments."
+    # Only a JIT role sets a PIM duration; a standing role may pass 0 or null.
+    condition     = try(!var.jit_enabled || var.jit_max_activation_duration_seconds == null || contains(range(1800, 86401, 1800), var.jit_max_activation_duration_seconds), true)
+    error_message = "jit_max_activation_duration_seconds must be one of Azure PIM's supported durations when jit_enabled is true: 1800 through 86400 seconds, in 1800-second increments."
   }
 }

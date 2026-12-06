@@ -186,3 +186,27 @@ output "test_users_only_role_assignment_ids" {
 output "test_service_principals_only_role_assignment_ids" {
   value = module.test_service_principals_only.role_assignment_ids
 }
+
+# A standing role as Fourcee renders it: jit_enabled false and the activation
+# duration 0. The PIM duration rules apply only to JIT roles.
+module "test_standing_zero_jit_duration" {
+  source = "./.."
+
+  group_ids = [
+    "00000000-0000-0000-0000-000000000001"
+  ]
+
+  scopes = [
+    "/subscriptions/00000000-0000-0000-0000-000000000000"
+  ]
+
+  predefined_roles = [
+    {
+      name = "Reader"
+    }
+  ]
+
+  jit_enabled                         = false
+  jit_require_justification           = false
+  jit_max_activation_duration_seconds = 0
+}
